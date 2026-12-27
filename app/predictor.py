@@ -14,6 +14,14 @@ class TicketPredictor:
         project_root = Path(__file__).resolve().parents[1]
         model_dir = Path(model_dir) if model_dir else project_root / "models"
 
+        if not (model_dir / "config.json").exists():
+            self.config = {}
+            self.labels = []
+            self.model_version = "unloaded"
+            self.featurizer = None
+            self.model = None
+            return
+
         with open(model_dir / "config.json", "r") as file:
             self.config = json.load(file)
 
