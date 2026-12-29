@@ -34,7 +34,7 @@ stages:
     outs:
     - path: metrics/baseline.json
       hash: md5
-      md5: 68d26e61f4dfe93f0057a3d88a83d412
+      md5: 3034e67658d5f2ad53dc9af3b4543b73
       size: 110
   train:
     cmd: python -m src.train
@@ -54,8 +54,8 @@ stages:
       size: 1221
     - path: src/train.py
       hash: md5
-      md5: 4a90ad0949324e03b636d741f49193e5
-      size: 11596
+      md5: ac94b5d7a2e16f8891c1869c98c06991
+      size: 11792
     params:
       params.yaml:
         features:
@@ -72,10 +72,49 @@ stages:
     outs:
     - path: metrics/fasttext.json
       hash: md5
-      md5: a8da3e709e15db1c9f8d6848ae348af7
+      md5: 4d3016e20bc11ac7524224f90fb5e906
       size: 237
     - path: models
       hash: md5
-      md5: 750a84fc5054b2de1ce37cd86c6247b6.dir
-      size: 81858434
-      nfiles: 5
+      md5: 3d6fbefd0ef2d1fce30996b3a7ebaf85.dir
+      size: 81858027
+      nfiles: 4
+  agnews_prepare:
+    cmd: python -m src.agnews_prepare
+    deps:
+    - path: data/ag_news
+      hash: md5
+      md5: 8b16921635a47f98520f5a9f1a0f97f1.dir
+      size: 31736553
+      nfiles: 2
+    - path: src/agnews_prepare.py
+      hash: md5
+      md5: d34d6705be5e50bd35d929fceb8b1550
+      size: 1349
+    outs:
+    - path: data/ag_news_prepared
+      hash: md5
+      md5: 682d9003decf9aa65d91656911d72ecf.dir
+      size: 31720880
+      nfiles: 2
+  agnews_baseline:
+    cmd: python -m src.agnews_baseline
+    deps:
+    - path: data/ag_news_prepared
+      hash: md5
+      md5: 682d9003decf9aa65d91656911d72ecf.dir
+      size: 31720880
+      nfiles: 2
+    - path: src/agnews_baseline.py
+      hash: md5
+      md5: 31d5c59231f018ca91c93f3b7071e7d5
+      size: 3108
+    outs:
+    - path: metrics/agnews_baseline.json
+      hash: md5
+      md5: 8105cf5badc5bcd03cb3543cca9ea28a
+      size: 157
+    - path: metrics/agnews_baseline_confusion_matrix.json
+      hash: md5
+      md5: c3645bc7d885a6bfca3b5ebd7502b5cf
+      size: 466

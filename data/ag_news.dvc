@@ -1,0 +1,6 @@
+outs:
+- md5: 8b16921635a47f98520f5a9f1a0f97f1.dir
+  size: 31736553
+  nfiles: 2
+  hash: md5
+  path: ag_news

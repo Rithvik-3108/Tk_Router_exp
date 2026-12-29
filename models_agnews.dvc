@@ -1,0 +1,6 @@
+outs:
+- md5: 7488456c2f1a9e90403b042f6a0aa033.dir
+  size: 49611927
+  nfiles: 3
+  hash: md5
+  path: models_agnews

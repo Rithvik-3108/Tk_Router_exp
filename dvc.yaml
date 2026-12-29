@@ -1,35 +1,49 @@
-
 stages:
   prepare:
     cmd: python -m src.prepare
     deps:
-      - src/prepare.py
+    - src/prepare.py
     params:
-      - data
+    - data
     outs:
-      - data/prepared
-
+    - data/prepared
   baseline:
     cmd: python -m src.baseline
     deps:
-      - src/baseline.py
-      - data/prepared
+    - src/baseline.py
+    - data/prepared
     metrics:
-      - metrics/baseline.json:
-          cache: false
-
+    - metrics/baseline.json:
+        cache: false
   train:
     cmd: python -m src.train
     deps:
-      - src/train.py
-      - src/model.py
-      - src/features.py
-      - data/prepared
+    - src/train.py
+    - src/model.py
+    - src/features.py
+    - data/prepared
     params:
-      - features
-      - train
+    - features
+    - train
     outs:
-      - models
+    - models
     metrics:
-      - metrics/fasttext.json:
-          cache: false
+    - metrics/fasttext.json:
+        cache: false
+  agnews_prepare:
+    cmd: python -m src.agnews_prepare
+    deps:
+    - src/agnews_prepare.py
+    - data/ag_news
+    outs:
+    - data/ag_news_prepared
+  agnews_baseline:
+    cmd: python -m src.agnews_baseline
+    deps:
+    - src/agnews_baseline.py
+    - data/ag_news_prepared
+    metrics:
+    - metrics/agnews_baseline.json:
+        cache: false
+      metrics/agnews_baseline_confusion_matrix.json:
+        cache: false
